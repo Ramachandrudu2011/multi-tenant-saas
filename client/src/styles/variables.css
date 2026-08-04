@@ -1,0 +1,32 @@
+:root{
+
+  --primary:#4F46E5;
+  --primary-hover:#4338CA;
+
+  --secondary:#06B6D4;
+
+  --success:#22C55E;
+
+  --danger:#EF4444;
+
+  --warning:#F59E0B;
+
+  --white:#FFFFFF;
+
+  --background:#F8FAFC;
+
+  --card:#FFFFFF;
+
+  --sidebar:#111827;
+
+  --text:#1F2937;
+
+  --text-light:#6B7280;
+
+  --border:#E5E7EB;
+
+  --shadow:0 10px 30px rgba(0,0,0,.08);
+
+  --radius:16px;
+
+}

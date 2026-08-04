@@ -1,0 +1,33 @@
+.btn{
+
+    padding:12px 28px;
+
+    border-radius:10px;
+
+    background:var(--primary);
+
+    color:white;
+
+    transition:.3s;
+
+    font-weight:600;
+
+}
+
+.btn:hover{
+
+    background:var(--primary-hover);
+
+}
+
+.card{
+
+    background:var(--card);
+
+    border-radius:16px;
+
+    padding:20px;
+
+    box-shadow:var(--shadow);
+
+}
