@@ -1,74 +1,150 @@
-# Multi-Tenant SaaS Project
+Multi-Tenant SaaS Platform
 
-## Developed By
-**Ramachandrudu Chakali**
+A modern Multi-Tenant SaaS (Software as a Service) web application built using the MERN Stack. The project provides a secure admin panel with tenant management, user authentication, and a scalable architecture for managing multiple tenants from a single platform.
 
-## Project Overview
-This is a Multi-Tenant SaaS (Software as a Service) web application developed as a full-stack project. It allows multiple tenants to use the same application while keeping their data separate and secure.
+👨‍💻 Team Members
+Yashvir Singh Parihar
+Ramachandrudu Chakali
+Aashu Tiwari
 
-## Features
-- User Authentication
-- Multi-Tenant Architecture
-- Dashboard
-- Login System
-- Protected Routes
-- Responsive User Interface
-- React Frontend
-- Node.js Backend
-- REST API Integration
+📌 Project Overview
+The Multi-Tenant SaaS Platform is designed to allow administrators to manage multiple tenants efficiently through a centralized dashboard. The application follows a modular architecture with secure authentication and complete CRUD functionality for tenant management.
 
-## Technologies Used
-### Frontend
-- React.js
-- Vite
-- JavaScript
-- HTML
-- CSS
+🚀 Features
+Authentication
+User Registration
+User Login
+JWT Authentication
+Password Encryption using BCrypt
+Role-Based Authentication
+Admin Dashboard
+Responsive Sidebar
+Dashboard Header
+Statistics Cards
+Clean UI Layout
+Tenant Management
+Add Tenant
+View All Tenants
+Update Tenant Details
+Delete Tenant
+MySQL Database Integration
+API Features
+RESTful APIs
+Express.js Backend
+Axios API Integration
+Error Handling
+Modular Project Structure
 
-### Backend
-- Node.js
-- Express.js
+🛠 Tech Stack
+Frontend
+React.js
+Vite
+React Router DOM
+Axios
+CSS3
+Backend
+Node.js
+Express.js
+JWT
+BCrypt
+Dotenv
+Database
+MySQL
+Tools
+Git
+GitHub
+VS Code
+Postman
 
-## Project Structure
-```
+Project Structure
 multi-tenant-saas/
 │
 ├── client/
-├── server/
-├── package.json
-├── package-lock.json
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── context/
+│   │   ├── assets/
+│   │   └── App.jsx
+│   └── package.json
+│
+├── e-com_api/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── routes/
+│   ├── models/
+│   ├── uploads/
+│   ├── utils/
+│   ├── server.js
+│   └── package.json
+│
 └── README.md
-```
+📊 Completed Modules
+✅ User Authentication
+✅ JWT Authentication
+✅ Admin Dashboard
+✅ Tenant Management (CRUD)
+✅ REST API Integration
+✅ MySQL Database Connectivity
+🚧 Upcoming Modules
+Product Management
+Order Management
+Subscription Management
+Payment Integration
+Reports & Analytics
+User Profile Management
+Settings Module
 
-## Installation
-
-### Clone Repository
-```bash
-git clone https://github.com/Ramachandrudu2011/multi-tenant-saas.git
-```
-
-### Install Dependencies
-```bash
-npm install
-```
-
-### Run Frontend
-```bash
+⚙️ Installation
+Clone Repository
+git clone <repository-url>
+Frontend
 cd client
+npm install
 npm run dev
-```
+Backend
+cd e-com_api
+npm install
+npm run dev
+🔐 Environment Variables
 
-### Run Backend
-```bash
-cd server
-npm start
-```
+Create a .env file inside the backend folder.
 
-## GitHub Repository
-https://github.com/Ramachandrudu2011/multi-tenant-saas
+PORT=5000
 
-## Author
-**Ramachandrudu Chakali**
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=multitenant_saas
+JWT_SECRET=your_secret_key
 
-## Status
-✅ Project Completed Successfully
+📡 API Endpoints
+Authentication
+POST /api/auth/register
+POST /api/auth/login
+Tenant
+POST   /api/tenant/add
+GET    /api/tenant/all
+PUT    /api/tenant/update/:id
+DELETE /api/tenant/delete/:id
+
+🎯 Current Progress
+Module	Status
+Authentication	✅ Completed
+Dashboard UI	✅ Completed
+Tenant CRUD	✅ Completed
+Product Module	🔄 In Progress
+Orders	⏳ Pending
+Subscription	⏳ Pending
+
+🤝 Contributors
+Yashvir Singh Parihar – Frontend Development, Backend APIs, GitHub Integration
+Ramachandrudu Chakali – Full Stack Development, Project Architecture, Database Design
+Aashu Tiwari – UI Development, Testing, Documentation
+
+📄 License
+This project is developed for educational and internship purposes.
+
+⭐ If you found this project useful, don't forget to star the repository on GitHub!
