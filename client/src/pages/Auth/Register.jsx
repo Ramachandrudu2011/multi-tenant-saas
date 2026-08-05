@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { register } from "../../services/auth";
+import { registerUser } from "../../services/auth";
 
 function Register() {
 
@@ -45,7 +45,7 @@ function Register() {
       console.log(formData);
 
       // Backend Ready
-      // await register(formData);
+      await registerUser(formData);
 
       alert("Registration Successful");
 

@@ -5,15 +5,19 @@ import Login from "./pages/Auth/Login";
 import Dashboard from "./pages/Admin/Dashboard";
 import NotFound from "./pages/NotFound";
 import Register from "./pages/Auth/Register";
+import Tenants from "./pages/Admin/Tenants";
+
 
 function App() {
   return (
     <Routes>
+      
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="*" element={<NotFound />} />
+      <Route path="/tenants" element={<Tenants />} />
     </Routes>
   );
 }

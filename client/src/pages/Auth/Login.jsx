@@ -1,88 +1,64 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { login } from "../../services/auth";
+import { loginUser } from "../../services/auth";
+import { useAuth } from "../../context/AuthContext";
 
 function Login() {
-
   const navigate = useNavigate();
+  const { login } = useAuth();
 
-  const [formData, setFormData] = useState({
+  const [form, setForm] = useState({
     email: "",
     password: "",
   });
 
   const handleChange = (e) => {
-
-    setFormData({
-      ...formData,
+    setForm({
+      ...form,
       [e.target.name]: e.target.value,
     });
-
   };
 
-  const handleSubmit = async (e) => {
-
-    e.preventDefault();
-
-    if (!formData.email || !formData.password) {
-      alert("Please fill all fields");
-      return;
-    }
-
+  const handleSubmit = async () => {
     try {
+      const res = await loginUser(form);
 
-      console.log(formData);
+      login(res.data.user, res.data.token);
 
-      // Backend connect hone ke baad
-      // const res = await login(formData);
+      alert("Login Successful");
 
       navigate("/dashboard");
-
     } catch (err) {
-
-      console.log(err);
-      alert("Login Failed");
-
+      alert(err.response?.data?.message || "Login Failed");
     }
-
   };
 
   return (
+    <div style={{ textAlign: "center", marginTop: "80px" }}>
+      <h1>Login</h1>
 
-    <div style={{ maxWidth: "400px", margin: "80px auto" }}>
+      <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        onChange={handleChange}
+      />
 
-      <h2>Login</h2>
+      <br /><br />
 
-      <form onSubmit={handleSubmit}>
+      <input
+        type="password"
+        name="password"
+        placeholder="Password"
+        onChange={handleChange}
+      />
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={formData.email}
-          onChange={handleChange}
-        />
+      <br /><br />
 
-        <br /><br />
-
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={formData.password}
-          onChange={handleChange}
-        />
-
-        <br /><br />
-
-        <button type="submit">
-          Login
-        </button>
-
-      </form>
-
+      <button onClick={handleSubmit}>
+        Login
+      </button>
     </div>
-
   );
 }
 

@@ -1,21 +1,11 @@
-import api from "./api";
+import axios from "axios";
 
-// Login
-export const login = async (data) => {
-  return await api.post("/auth/login", data);
+const API = "http://localhost:5000/api/auth";
+
+export const loginUser = (data) => {
+  return axios.post(`${API}/login`, data);
 };
 
-// Register
-export const register = async (data) => {
-  return await api.post("/auth/register", data);
-};
-
-// Forgot Password
-export const forgotPassword = async (data) => {
-  return await api.post("/auth/forgot-password", data);
-};
-
-// Verify OTP
-export const verifyOtp = async (data) => {
-  return await api.post("/auth/verify-otp", data);
+export const registerUser = (data) => {
+  return axios.post(`${API}/register`, data);
 };
