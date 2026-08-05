@@ -1,150 +1,219 @@
-Multi-Tenant SaaS Platform
+# 🏢 Multi-Tenant SaaS Platform
 
-A modern Multi-Tenant SaaS (Software as a Service) web application built using the MERN Stack. The project provides a secure admin panel with tenant management, user authentication, and a scalable architecture for managing multiple tenants from a single platform.
+<p align="center">
+  <h3 align="center">A Full Stack Multi-Tenant SaaS Web Application</h3>
+  <p align="center">
+    Built with React, Node.js, Express.js and MySQL
+  </p>
+</p>
 
-👨‍💻 Team Members
-Yashvir Singh Parihar
-Ramachandrudu Chakali
-Aashu Tiwari
+---
 
-📌 Project Overview
-The Multi-Tenant SaaS Platform is designed to allow administrators to manage multiple tenants efficiently through a centralized dashboard. The application follows a modular architecture with secure authentication and complete CRUD functionality for tenant management.
+## 👨‍💻 Team Members
 
-🚀 Features
-Authentication
-User Registration
-User Login
-JWT Authentication
-Password Encryption using BCrypt
-Role-Based Authentication
-Admin Dashboard
-Responsive Sidebar
-Dashboard Header
-Statistics Cards
-Clean UI Layout
-Tenant Management
-Add Tenant
-View All Tenants
-Update Tenant Details
-Delete Tenant
-MySQL Database Integration
-API Features
-RESTful APIs
-Express.js Backend
-Axios API Integration
-Error Handling
-Modular Project Structure
+| Name | Role |
+|------|------|
+| **Yashvir Singh Parihar** | Frontend Development, Backend APIs & GitHub |
+| **Ramachandrudu Chakali** | Full Stack Development & Database Design |
+| **Aashu Tiwari** | UI Development, Testing & Documentation |
 
-🛠 Tech Stack
-Frontend
-React.js
-Vite
-React Router DOM
-Axios
-CSS3
-Backend
-Node.js
-Express.js
-JWT
-BCrypt
-Dotenv
-Database
-MySQL
-Tools
-Git
-GitHub
-VS Code
-Postman
+---
 
-Project Structure
-multi-tenant-saas/
+# 📖 Project Overview
+
+The **Multi-Tenant SaaS Platform** is a scalable web application that allows multiple organizations (tenants) to operate independently on a shared system while maintaining complete data isolation. The project provides secure authentication, tenant management, and an admin dashboard with CRUD operations.
+
+---
+
+# 🏗️ Project Architecture
+
+> Save the architecture image inside:
+>
+> `docs/project-architecture.png`
+
+<p align="center">
+  <img src="docs/project-architecture.png" width="900" alt="Project Architecture"/>
+</p>
+
+---
+
+# ✨ Features
+
+### 🔐 Authentication
+- User Registration
+- User Login
+- JWT Authentication
+- Password Encryption (BCrypt)
+- Role-Based Access
+
+### 📊 Admin Dashboard
+- Responsive Sidebar
+- Dashboard Header
+- Dashboard Cards
+- Modern UI
+
+### 🏢 Tenant Management
+- Add Tenant
+- View Tenants
+- Update Tenant
+- Delete Tenant
+- MySQL Integration
+
+### ⚙ Backend
+- REST APIs
+- Express.js
+- JWT Security
+- Modular Architecture
+
+---
+
+# 🛠 Tech Stack
+
+## Frontend
+- React.js
+- Vite
+- React Router DOM
+- Axios
+- CSS3
+
+## Backend
+- Node.js
+- Express.js
+- JWT
+- BCrypt
+- Dotenv
+
+## Database
+- MySQL
+
+## Version Control
+- Git
+- GitHub
+
+---
+
+# 📂 Project Structure
+
+```text
+multi-tenant-saas
 │
-├── client/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── context/
-│   │   ├── assets/
-│   │   └── App.jsx
+├── client
+│   ├── src
+│   │   ├── assets
+│   │   ├── components
+│   │   ├── context
+│   │   ├── pages
+│   │   ├── services
+│   │   ├── App.jsx
+│   │   └── main.jsx
 │   └── package.json
 │
-├── e-com_api/
-│   ├── config/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── routes/
-│   ├── models/
-│   ├── uploads/
-│   ├── utils/
+├── e-com_api
+│   ├── config
+│   ├── controllers
+│   ├── middleware
+│   ├── models
+│   ├── routes
+│   ├── uploads
+│   ├── utils
 │   ├── server.js
 │   └── package.json
 │
 └── README.md
-📊 Completed Modules
-✅ User Authentication
-✅ JWT Authentication
-✅ Admin Dashboard
-✅ Tenant Management (CRUD)
-✅ REST API Integration
-✅ MySQL Database Connectivity
-🚧 Upcoming Modules
-Product Management
-Order Management
-Subscription Management
-Payment Integration
-Reports & Analytics
-User Profile Management
-Settings Module
+```
 
-⚙️ Installation
-Clone Repository
+---
+
+# 📡 API Endpoints
+
+## Authentication
+
+```
+POST   /api/auth/register
+POST   /api/auth/login
+```
+
+## Tenant
+
+```
+POST   /api/tenant/add
+GET    /api/tenant/all
+PUT    /api/tenant/update/:id
+DELETE /api/tenant/delete/:id
+```
+
+---
+
+# 📊 Current Progress
+
+| Module | Status |
+|---------|--------|
+| Authentication | ✅ Completed |
+| Dashboard | ✅ Completed |
+| Tenant CRUD | ✅ Completed |
+| Product Module | 🚧 In Progress |
+| Orders | ⏳ Pending |
+| Subscription | ⏳ Pending |
+
+---
+
+# 🚀 Installation
+
+## Clone Repository
+
+```bash
 git clone <repository-url>
-Frontend
+```
+
+## Frontend
+
+```bash
 cd client
 npm install
 npm run dev
-Backend
+```
+
+## Backend
+
+```bash
 cd e-com_api
 npm install
 npm run dev
-🔐 Environment Variables
+```
 
-Create a .env file inside the backend folder.
+---
 
+# 🔑 Environment Variables
+
+Create a `.env` file inside **e-com_api**.
+
+```env
 PORT=5000
 
 DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=your_password
 DB_NAME=multitenant_saas
+
 JWT_SECRET=your_secret_key
+```
 
-📡 API Endpoints
-Authentication
-POST /api/auth/register
-POST /api/auth/login
-Tenant
-POST   /api/tenant/add
-GET    /api/tenant/all
-PUT    /api/tenant/update/:id
-DELETE /api/tenant/delete/:id
+---
 
-🎯 Current Progress
-Module	Status
-Authentication	✅ Completed
-Dashboard UI	✅ Completed
-Tenant CRUD	✅ Completed
-Product Module	🔄 In Progress
-Orders	⏳ Pending
-Subscription	⏳ Pending
+# 🤝 Contributors
 
-🤝 Contributors
-Yashvir Singh Parihar – Frontend Development, Backend APIs, GitHub Integration
-Ramachandrudu Chakali – Full Stack Development, Project Architecture, Database Design
-Aashu Tiwari – UI Development, Testing, Documentation
+- **Yashvir Singh Parihar**
+- **Ramachandrudu Chakali**
+- **Aashu Tiwari**
 
-📄 License
+---
+
+# 📜 License
+
 This project is developed for educational and internship purposes.
 
-⭐ If you found this project useful, don't forget to star the repository on GitHub!
+---
+
+<p align="center">
+⭐ If you like this project, don't forget to give it a star on GitHub!
+</p>
