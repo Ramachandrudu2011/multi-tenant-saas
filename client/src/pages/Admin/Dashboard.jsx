@@ -1,9 +1,30 @@
 import Sidebar from "../../components/layout/Sidebar";
 import Header from "../../components/layout/Header";
 import DashboardCard from "../../components/layout/DashboardCard";
+import { useEffect, useState } from "react";
+import { getDashboardStats } from "../../services/dashboard";
 import "./Dashboard.css";
 
 function Dashboard() {
+
+  const [stats, setStats] = useState({
+  tenants: 0,
+  products: 0,
+  orders: 0,
+  revenue: 0,
+});
+const fetchStats = async () => {
+  try {
+    const res = await getDashboardStats();
+    setStats(res.data);
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+useEffect(() => {
+  fetchStats();
+}, []);
   return (
     <div className="admin-layout">
       <Sidebar />
@@ -34,28 +55,28 @@ function Dashboard() {
 
             <DashboardCard
               title="Total Tenants"
-              value="12"
+              value={stats.tenants}
               icon="🏢"
               text="Active organizations"
             />
 
             <DashboardCard
               title="Total Users"
-              value="248"
+              value={stats.users}
               icon="👥"
               text="Registered users"
             />
 
             <DashboardCard
               title="Total Products"
-              value="126"
+             value={stats.products}
               icon="📦"
               text="Products available"
             />
 
             <DashboardCard
               title="Total Orders"
-              value="842"
+              value={stats.orders}
               icon="🛒"
               text="Orders processed"
             />

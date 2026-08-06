@@ -8,6 +8,7 @@ const authRoutes = require("./routes/auth");
 const tenantRoutes = require("./routes/tenant");
 const productRoutes = require("./routes/product");
 const orderRoutes = require("./routes/order");
+const dashboardRoutes = require("./routes/dashboard");
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/tenant",tenantRoutes);
 app.use("/api/product", productRoutes);
 app.use("/api/order", orderRoutes);
+app.use("/api/dashboard",dashboardRoutes)
 
 const PORT = process.env.PORT || 5000;
 
