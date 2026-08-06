@@ -7,6 +7,7 @@ import NotFound from "./pages/NotFound";
 import Register from "./pages/Auth/Register";
 import Tenants from "./pages/Admin/Tenants";
 import Products from "./pages/Admin/Products";
+import Orders from "./pages/Admin/Orders";
 
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
       <Route path="*" element={<NotFound />} />
       <Route path="/tenants" element={<Tenants />} />
       <Route path="/products" element={<Products />} />
+      <Route path="/orders" element={<Orders />} />
     </Routes>
   );
 }

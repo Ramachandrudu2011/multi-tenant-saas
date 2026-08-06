@@ -82,15 +82,6 @@ function Sidebar() {
                     <span>⚙️</span>
                     Settings
                 </NavLink>
-                <NavLink
-                    to="/products"
-                    className={({ isActive }) =>
-                        isActive ? "sidebar-link active" : "sidebar-link"
-                    }
-                >
-                    <span>📦</span>
-                    Products
-                </NavLink>
             </nav>
 
             <div className="sidebar-bottom">

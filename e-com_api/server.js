@@ -7,6 +7,7 @@ require("./config/db");
 const authRoutes = require("./routes/auth");
 const tenantRoutes = require("./routes/tenant");
 const productRoutes = require("./routes/product");
+const orderRoutes = require("./routes/order");
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/tenant",tenantRoutes);
 app.use("/api/product", productRoutes);
+app.use("/api/order", orderRoutes);
 
 const PORT = process.env.PORT || 5000;
 
