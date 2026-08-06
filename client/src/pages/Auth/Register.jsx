@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { registerUser } from "../../services/auth";
+import "./Register.css";
 
 function Register() {
 
@@ -58,75 +59,161 @@ function Register() {
   };
 
   return (
-    <div style={{ maxWidth: "450px", margin: "70px auto" }}>
-      <h2>Create Account</h2>
+  <div className="register-page">
 
-      <form onSubmit={handleSubmit}>
+    <div className="back-home">
+      <Link to="/">← Back to Home</Link>
+    </div>
 
-        <input
-          type="text"
-          name="name"
-          placeholder="Full Name"
-          value={formData.name}
-          onChange={handleChange}
-        />
+    <div className="register-left">
 
-        <br /><br />
+      <div className="logo-box">
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={formData.email}
-          onChange={handleChange}
-        />
+        <div className="logo-circle">S</div>
 
-        <br /><br />
+        <div>
+          <h1>SaaSFlow</h1>
+          <p>Multi-Tenant Management System</p>
+        </div>
 
-        <input
-          type="text"
-          name="phone"
-          placeholder="Phone Number"
-          value={formData.phone}
-          onChange={handleChange}
-        />
+      </div>
 
-        <br /><br />
+      <h2>Start Managing Your Business Today 🚀</h2>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={formData.password}
-          onChange={handleChange}
-        />
-
-        <br /><br />
-
-        <input
-          type="password"
-          name="confirmPassword"
-          placeholder="Confirm Password"
-          value={formData.confirmPassword}
-          onChange={handleChange}
-        />
-
-        <br /><br />
-
-        <button type="submit">
-          Register
-        </button>
-
-      </form>
-
-      <br />
-
-      <p>
-        Already have an account? <Link to="/login">Login</Link>
+      <p className="left-desc">
+        Create your account to manage tenants, users, products,
+        orders and subscriptions from one powerful dashboard.
       </p>
 
+      <div className="feature-list">
+
+        <div className="feature-card">
+          <span>🏢</span>
+          Tenant Management
+        </div>
+
+        <div className="feature-card">
+          <span>👥</span>
+          User Management
+        </div>
+
+        <div className="feature-card">
+          <span>📦</span>
+          Product Management
+        </div>
+
+        <div className="feature-card">
+          <span>🛒</span>
+          Order Tracking
+        </div>
+
+        <div className="feature-card">
+          <span>💳</span>
+          Subscription Plans
+        </div>
+
+        <div className="feature-card">
+          <span>🔒</span>
+          Secure Authentication
+        </div>
+
+      </div>
+
     </div>
-  );
+
+    <div className="register-right">
+
+      <div className="register-card">
+
+        <h2>Create Account</h2>
+
+        <p>Create your admin account to continue.</p>
+
+        <form onSubmit={handleSubmit}>
+
+          <div className="input-group">
+            <label>Full Name</label>
+
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter Full Name"
+              value={formData.name}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="input-group">
+            <label>Email Address</label>
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter Email"
+              value={formData.email}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="input-group">
+            <label>Phone Number</label>
+
+            <input
+              type="text"
+              name="phone"
+              placeholder="Enter Phone Number"
+              value={formData.phone}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="input-group">
+            <label>Password</label>
+
+            <input
+              type="password"
+              name="password"
+              placeholder="Create Password"
+              value={formData.password}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="input-group">
+            <label>Confirm Password</label>
+
+            <input
+              type="password"
+              name="confirmPassword"
+              placeholder="Confirm Password"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+            />
+          </div>
+
+          <button type="submit" className="register-btn">
+            Create Account
+          </button>
+
+        </form>
+
+        <div className="register-footer">
+
+          <p>
+            Already have an account?{" "}
+            <Link to="/login">
+              Login
+            </Link>
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+);
 }
 
 export default Register;

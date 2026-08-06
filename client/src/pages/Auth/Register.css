@@ -1,0 +1,230 @@
+/* ===========================
+   Register Page
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+.register-page{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    background:linear-gradient(135deg,#4338ca,#2563eb,#06b6d4);
+    overflow:hidden;
+}
+
+/* Back Button */
+
+.back-home{
+    position:absolute;
+    top:30px;
+    left:35px;
+    z-index:100;
+}
+
+.back-home a{
+    text-decoration:none;
+    color:#fff;
+    font-weight:600;
+    padding:12px 22px;
+    border-radius:30px;
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.2);
+    backdrop-filter:blur(12px);
+    transition:.3s;
+}
+
+.back-home a:hover{
+    background:#fff;
+    color:#4338ca;
+}
+
+/* Left Section */
+
+.register-left{
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:80px;
+}
+
+.logo-box{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:40px;
+}
+
+.logo-circle{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#fff;
+    color:#4338ca;
+    font-size:30px;
+    font-weight:bold;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.logo-box h1{
+    font-size:34px;
+}
+
+.logo-box p{
+    opacity:.85;
+}
+
+.register-left h2{
+    font-size:34px;
+    margin-bottom:18px;
+}
+
+.left-desc{
+    line-height:1.7;
+    opacity:.9;
+    margin-bottom:35px;
+    max-width:520px;
+    font-size:15px;
+}
+
+.feature-list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.feature-card{
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.15);
+    padding:14px;
+    border-radius:16px;
+    backdrop-filter:blur(12px);
+    font-weight:600;
+    font-size:14px;
+}
+
+/* Right */
+
+.register-right{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.register-card{
+    width:100%;
+     max-width:450px;
+    padding:30px;
+    background:rgba(255,255,255,.96);
+    border-radius:22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.2);
+}
+
+.register-card h2{
+    text-align:center;
+    color:#1e293b;
+    margin-bottom:10px;
+    font-size:28px;
+    margin-bottom:6px;
+}
+
+.register-card p{
+    text-align:center;
+    color:#64748b;
+    margin-bottom:30px;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:18px;
+    margin-bottom:14px;
+}
+
+.input-group label{
+    font-weight:600;
+    margin-bottom:8px;
+    color:#334155;
+}
+
+.input-group input{
+    padding:12px 14px;
+    border-radius:12px;
+    border:1px solid #d1d5db;
+    font-size:14px;
+    transition:.3s;
+}
+
+.input-group input:focus{
+    outline:none;
+    border-color:#4338ca;
+    box-shadow:0 0 0 4px rgba(67,56,202,.15);
+}
+
+.register-btn{
+    width:100%;
+    border:none;
+    background:#4338ca;
+    color:#fff;
+    padding:0;
+    border-radius:12px;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:10px;
+    transition:.3s;
+    height:46px;
+}
+
+.register-btn:hover{
+    background:#312e81;
+    transform:translateY(-2px);
+}
+
+.register-footer{
+    text-align:center;
+    margin-top:25px;
+}
+
+.register-footer a{
+    color:#4338ca;
+    font-weight:700;
+    text-decoration:none;
+}
+
+.register-footer a:hover{
+    text-decoration:underline;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.register-page{
+    grid-template-columns:1fr;
+}
+
+.register-left{
+    display:none;
+}
+
+.register-card{
+    margin-top:80px;
+}
+
+.back-home{
+    top:20px;
+    left:20px;
+}
+
+}

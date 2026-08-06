@@ -1,4 +1,5 @@
 import "./Hero.css";
+import { Link } from "react-router-dom";
 // import dashboardImg from "../../assets/images/dashboard-preview.png";
 
 function Hero() {
@@ -26,15 +27,15 @@ function Hero() {
 
         <div className="hero-buttons">
 
-          <button className="primary-btn">
-            Get Started
-          </button>
+  <Link to="/login" className="primary-btn">
+    Login
+  </Link>
 
-          <button className="secondary-btn">
-            Live Demo
-          </button>
+  <Link to="/register" className="secondary-btn">
+    Register
+  </Link>
 
-        </div>
+</div>
 
       </div>
 
