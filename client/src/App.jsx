@@ -6,6 +6,7 @@ import Dashboard from "./pages/Admin/Dashboard";
 import NotFound from "./pages/NotFound";
 import Register from "./pages/Auth/Register";
 import Tenants from "./pages/Admin/Tenants";
+import Products from "./pages/Admin/Products";
 
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="*" element={<NotFound />} />
       <Route path="/tenants" element={<Tenants />} />
+      <Route path="/products" element={<Products />} />
     </Routes>
   );
 }
