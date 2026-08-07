@@ -9,12 +9,13 @@ import Tenants from "./pages/Admin/Tenants";
 import Products from "./pages/Admin/Products";
 import Orders from "./pages/Admin/Orders";
 import Users from "./pages/Admin/Users";
+import Subscription from "./pages/Admin/Subscription";
 
 
 function App() {
   return (
     <Routes>
-      
+
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
@@ -24,6 +25,8 @@ function App() {
       <Route path="/products" element={<Products />} />
       <Route path="/orders" element={<Orders />} />
       <Route path="/users" element={<Users />} />
+      <Route path="/subscription" element={<Subscription />}
+      />
     </Routes>
   );
 }
