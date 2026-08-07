@@ -211,7 +211,6 @@ JWT_SECRET=your_secret_key
 # 📜 License
 
 This project is developed for educational and internship purposes.
-
 ---
 
 <p align="center">
