@@ -22,26 +22,35 @@ function Login() {
 
   const handleSubmit = async () => {
     try {
-      const res = await loginUser(form);
+        const res = await loginUser(form);
 
-      login(res.data.user, res.data.token);
+        login(res.data.user, res.data.token);
 
-      alert("Login Successful");
+        alert("Login Successful");
 
-      navigate("/dashboard");
+        if (res.data.user.role === "admin") {
+            navigate("/dashboard");
+        } else if (res.data.user.role === "tenant") {
+            navigate("/tenant-dashboard");
+        } else {
+            navigate("/");
+        }
+
     } catch (err) {
-      alert(err.response?.data?.message || "Login Failed");
+        alert(
+            err.response?.data?.message || "Login Failed"
+        );
     }
-  };
+};
 
   return (
     <div className="login-page">
 
       <div className="back-home">
-      <Link to="/">
-        ← Back to Home
-      </Link>
-    </div>
+        <Link to="/">
+          ← Back to Home
+        </Link>
+      </div>
 
 
       <div className="login-left">

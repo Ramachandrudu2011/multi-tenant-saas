@@ -5,8 +5,8 @@ import {
     updateProduct,
     deleteProduct,
 } from "../../services/product";
-import Sidebar from "../../components/layout/Sidebar";
-import Header from "../../components/layout/Header";
+import TenantSidebar from "../../components/layout/TenantSidebar";
+import TenantHeader from "../../components/layout/TenantHeader";
 import "./Dashboard.css";
 
 function Products() {
@@ -119,15 +119,16 @@ function Products() {
 
 
     return (
-        <div className="admin-layout">
+        <div className="tenant-layout">
 
-            <Sidebar />
+            <TenantSidebar />
 
-            <main className="admin-main">
+            <main className="tenant-main">
 
-                <Header />
+                <TenantHeader />
 
-                <div className="dashboard-content">
+
+                <div className="tenant-content">
 
                     <div className="dashboard-panel">
 

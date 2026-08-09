@@ -1,0 +1,78 @@
+.tenant-header {
+    height: 85px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+.tenant-header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.tenant-header p {
+    margin: 5px 0 0;
+    color: #6b7280;
+}
+
+.tenant-header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.notification {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #f3f4f6;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tenant-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tenant-user-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #6366f1;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+}
+
+.tenant-user strong,
+.tenant-user span {
+    display: block;
+}
+
+.tenant-user span {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.tenant-logout {
+    border: none;
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}

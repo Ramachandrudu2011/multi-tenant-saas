@@ -1,94 +1,59 @@
-import { NavLink } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import "./Sidebar.css";
 
 function Sidebar() {
-    return (
-        <aside className="admin-sidebar">
-            <div className="sidebar-brand">
-                <div className="brand-icon">S</div>
 
-                <div>
-                    <h2>SaaSFlow</h2>
-                    <span>Admin Panel</span>
-                </div>
+    const location = useLocation();
+
+    return (
+
+        <aside className="sidebar">
+
+            <div className="sidebar-logo">
+                SaaS Admin
             </div>
 
-            <nav className="sidebar-nav">
-                <NavLink
+            <nav>
+
+                <Link
                     to="/dashboard"
-                    className={({ isActive }) =>
-                        isActive ? "sidebar-link active" : "sidebar-link"
+                    className={
+                        location.pathname === "/dashboard"
+                            ? "active"
+                            : ""
                     }
                 >
-                    <span>🏠</span>
-                    Dashboard
-                </NavLink>
+                    📊 Dashboard
+                </Link>
 
-                <NavLink
+
+                <Link
                     to="/tenants"
-                    className={({ isActive }) =>
-                        isActive ? "sidebar-link active" : "sidebar-link"
+                    className={
+                        location.pathname === "/tenants"
+                            ? "active"
+                            : ""
                     }
                 >
-                    <span>🏢</span>
-                    Tenants
-                </NavLink>
+                    🏢 Tenants
+                </Link>
 
-                <NavLink
-                    to="/users"
-                    className={({ isActive }) =>
-                        isActive ? "sidebar-link active" : "sidebar-link"
-                    }
-                >
-                    <span>👥</span>
-                    Users
-                </NavLink>
 
-                <NavLink
-                    to="/products"
-                    className={({ isActive }) =>
-                        isActive ? "sidebar-link active" : "sidebar-link"
-                    }
-                >
-                    <span>📦</span>
-                    Products
-                </NavLink>
-
-                <NavLink
-                    to="/orders"
-                    className={({ isActive }) =>
-                        isActive ? "sidebar-link active" : "sidebar-link"
-                    }
-                >
-                    <span>🛒</span>
-                    Orders
-                </NavLink>
-
-                <NavLink
+                <Link
                     to="/subscription"
-                    className={({ isActive }) =>
-                        isActive ? "sidebar-link active" : "sidebar-link"
+                    className={
+                        location.pathname === "/subscription"
+                            ? "active"
+                            : ""
                     }
                 >
-                    <span>💳</span>
-                    Subscription
-                </NavLink>
+                    💳 Subscription
+                </Link>
 
-                <NavLink
-                    to="/settings"
-                    className={({ isActive }) =>
-                        isActive ? "sidebar-link active" : "sidebar-link"
-                    }
-                >
-                    <span>⚙️</span>
-                    Settings
-                </NavLink>
             </nav>
 
-            <div className="sidebar-bottom">
-                <p>Multi-Tenant SaaS</p>
-                <span>Management System</span>
-            </div>
         </aside>
+
     );
 }
 

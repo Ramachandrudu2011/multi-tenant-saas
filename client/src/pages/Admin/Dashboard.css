@@ -619,3 +619,17 @@ margin-right:8px;
 .edit-btn:hover{
 background:#2563eb;
 }
+
+.tenant-layout {
+    min-height: 100vh;
+    background: #f5f7fb;
+}
+
+.tenant-main {
+    margin-left: 270px;
+    min-height: 100vh;
+}
+
+.tenant-content {
+    padding: 30px;
+}
