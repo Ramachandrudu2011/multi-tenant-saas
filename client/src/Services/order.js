@@ -1,19 +1,28 @@
-import axios from "axios";
+import api from "./api";
 
-const API = "http://localhost:5000/api/order";
+// ================= Add Order =================
 
 export const addOrder = (data) => {
-  return axios.post(`${API}/add`, data);
+    return api.post("/order/add", data);
 };
+
+
+// ================= Get Orders =================
 
 export const getOrders = () => {
-  return axios.get(`${API}/all`);
+    return api.get("/order/all");
 };
+
+
+// ================= Update Order =================
 
 export const updateOrder = (id, data) => {
-  return axios.put(`${API}/update/${id}`, data);
+    return api.put(`/order/update/${id}`, data);
 };
 
+
+// ================= Delete Order =================
+
 export const deleteOrder = (id) => {
-  return axios.delete(`${API}/delete/${id}`);
+    return api.delete(`/order/delete/${id}`);
 };

@@ -1,6 +1,8 @@
 const express = require("express");
 const router = express.Router();
 
+const auth = require("../middleware/auth");
+
 const {
   addOrder,
   getOrders,
@@ -8,9 +10,12 @@ const {
   deleteOrder,
 } = require("../controllers/orderController");
 
-router.post("/add", addOrder);
-router.get("/all", getOrders);
-router.put("/update/:id", updateOrder);
-router.delete("/delete/:id", deleteOrder);
+router.post("/add", auth, addOrder);
+
+router.get("/all", auth, getOrders);
+
+router.put("/update/:id", auth, updateOrder);
+
+router.delete("/delete/:id", auth, deleteOrder);
 
 module.exports = router;

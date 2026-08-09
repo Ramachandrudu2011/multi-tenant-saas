@@ -27,15 +27,29 @@ function Orders() {
             [e.target.name]: e.target.value,
         });
     };
+const fetchOrders = async () => {
+    console.log("🔥 FETCH ORDERS CALLED");
 
-    const fetchOrders = async () => {
-        try {
-            const res = await getOrders();
-            setOrders(res.data);
-        } catch (err) {
-            console.log(err);
-        }
-    };
+    try {
+        const token = localStorage.getItem("token");
+
+        console.log("🔥 ORDER TOKEN:", token);
+
+        const res = await getOrders();
+
+        console.log("🔥 ORDER RESPONSE:", res.data);
+
+        setOrders(res.data);
+
+    } catch (err) {
+        console.log("🔥 ORDER ERROR:", err);
+    }
+};
+
+useEffect(() => {
+    console.log("🔥 ORDERS PAGE LOADED");
+    fetchOrders();
+}, []);
 
     useEffect(() => {
         fetchOrders();

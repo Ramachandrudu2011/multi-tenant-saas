@@ -104,27 +104,29 @@ exports.login = (req, res) => {
       }
 
       const token = jwt.sign(
-        {
-          id: user.id,
-          email: user.email,
-          role: user.role,
-        },
-        process.env.JWT_SECRET,
-        {
-          expiresIn: "7d",
-        }
-      );
+  {
+    id: user.id,
+    email: user.email,
+    role: user.role,
+    tenant_id: user.tenant_id,
+  },
+  process.env.JWT_SECRET,
+  {
+    expiresIn: "7d",
+  }
+);
 
       res.status(200).json({
         success: true,
         message: "Login Successful",
         token,
-        user: {
-          id: user.id,
-          name: user.name,
-          email: user.email,
-          role: user.role,
-        },
+       user: {
+  id: user.id,
+  name: user.name,
+  email: user.email,
+  role: user.role,
+  tenant_id: user.tenant_id,
+},
       });
     }
   );

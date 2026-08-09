@@ -1,7 +1,5 @@
-import axios from "axios";
-
-const API = "http://localhost:5000/api/dashboard";
+import API from "./api";
 
 export const getDashboardStats = () => {
-  return axios.get(`${API}/stats`);
+    return API.get("/dashboard/stats");
 };
