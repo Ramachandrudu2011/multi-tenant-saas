@@ -6,6 +6,11 @@ export const addOrder = (data) => {
     return api.post("/order/add", data);
 };
 
+// ================= Get All Orders =================
+
+export const getMyOrders = () => {
+    return api.get("/order/my-orders");
+};
 
 // ================= Get Orders =================
 

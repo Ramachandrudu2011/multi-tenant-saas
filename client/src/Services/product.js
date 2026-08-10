@@ -15,3 +15,8 @@ export const updateProduct = (id, data) => {
 export const deleteProduct = (id) => {
     return api.delete(`/product/delete/${id}`);
 };
+// ================= Customer Store =================
+
+export const getStoreProducts = () => {
+    return api.get("/product/store");
+};

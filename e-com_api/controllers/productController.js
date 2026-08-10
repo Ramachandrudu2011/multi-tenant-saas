@@ -194,3 +194,50 @@ exports.deleteProduct = (req, res) => {
         }
     );
 };
+
+// ================= Customer Store Products =================
+
+exports.getStoreProducts = (req, res) => {
+
+    const tenant_id = req.user.tenant_id;
+
+    if (!tenant_id) {
+        return res.status(400).json({
+            success: false,
+            message: "Tenant ID not found",
+        });
+    }
+
+    db.query(
+        `SELECT
+            id,
+            product_name,
+            category,
+            price,
+            stock,
+            status
+         FROM products
+         WHERE tenant_id = ?
+         AND status = 'Active'
+         AND stock > 0
+         ORDER BY id DESC`,
+        [tenant_id],
+        (err, result) => {
+
+            if (err) {
+                console.log("STORE PRODUCTS ERROR:", err);
+
+                return res.status(500).json({
+                    success: false,
+                    message: "Failed to fetch store products",
+                });
+            }
+
+            res.json({
+                success: true,
+                products: result,
+            });
+
+        }
+    );
+};

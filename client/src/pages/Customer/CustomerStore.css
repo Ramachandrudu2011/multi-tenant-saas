@@ -1,0 +1,135 @@
+.store-page {
+    min-height: 100vh;
+    padding: 40px;
+    background: #f6f8fb;
+}
+
+.store-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.store-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.store-header h1 {
+    margin: 12px 0 8px;
+    font-size: 32px;
+    color: #1f2937;
+}
+
+.store-header p {
+    margin: 0;
+    color: #6b7280;
+}
+
+.store-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.store-product-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+    transition: 0.2s ease;
+}
+
+.store-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+}
+
+.product-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #f1f5f9;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.product-category {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.product-info h2 {
+    margin: 8px 0;
+    color: #111827;
+    font-size: 21px;
+}
+
+.product-info h3 {
+    margin: 12px 0 8px;
+    color: #2563eb;
+    font-size: 22px;
+}
+
+.product-info p {
+    margin: 0 0 20px;
+    color: #6b7280;
+}
+
+.add-cart-btn {
+    width: 100%;
+    border: none;
+    padding: 12px;
+    border-radius: 9px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-cart-btn:hover {
+    background: #1d4ed8;
+}
+
+.empty-store {
+    background: white;
+    padding: 50px;
+    text-align: center;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+}
+
+.empty-store h2 {
+    margin-bottom: 10px;
+}
+
+.empty-store p {
+    color: #6b7280;
+}
+
+@media (max-width: 768px) {
+
+    .store-page {
+        padding: 20px;
+    }
+
+    .store-header h1 {
+        font-size: 26px;
+    }
+
+    .store-product-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

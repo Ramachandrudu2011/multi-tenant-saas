@@ -19,6 +19,11 @@ import TenantProducts from "./pages/Tenant/TenantProducts";
 import TenantOrders from "./pages/Tenant/TenantOrders";
 import TenantUsers from "./pages/Tenant/TenantUsers";
 
+// customer
+import CustomerStore from "./pages/Customer/CustomerStore";
+import Cart from "./pages/Customer/Cart";
+import Checkout from "./pages/Customer/Checkout";
+import MyOrders from "./pages/Customer/MyOrders";
 function App() {
   return (
     <Routes>
@@ -47,13 +52,19 @@ function App() {
         element={<TenantProducts />}
       />
       <Route
-    path="/tenant-orders"
-    element={<TenantOrders />}
-/>
-<Route
-    path="/tenant-users"
-    element={<TenantUsers />}
-/>
+        path="/tenant-orders"
+        element={<TenantOrders />}
+      />
+      <Route
+        path="/tenant-users"
+        element={<TenantUsers />}
+      />
+ {/* customer */}
+    <Route path="/store" element={<CustomerStore />} />
+    <Route path="/cart" element={<Cart />} />
+    <Route path="/checkout" element={<Checkout />} />
+    <Route path="/my-orders" element={<MyOrders />} />
+
 
       {/* 404 */}
       <Route path="*" element={<NotFound />} />

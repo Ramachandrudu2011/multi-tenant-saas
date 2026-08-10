@@ -1,8 +1,40 @@
 import TenantSidebar from "../../components/layout/TenantSidebar";
 import TenantHeader from "../../components/layout/TenantHeader";
 import "./TenantDashboard.css";
+import { useEffect, useState } from "react";
+import { getTenantDashboardStats } from "../../services/dashboard";
 
 function TenantDashboard() {
+    const [stats, setStats] = useState({
+    products: 0,
+    orders: 0,
+    customers: 0,
+    revenue: 0,
+});
+
+
+const fetchTenantStats = async () => {
+
+    try {
+
+        const res = await getTenantDashboardStats();
+
+        setStats(res.data);
+
+    } catch (err) {
+
+        console.log("Tenant Dashboard Error:", err);
+
+    }
+
+};
+
+
+useEffect(() => {
+
+    fetchTenantStats();
+
+}, []);
     return (
         <div className="tenant-layout">
 
@@ -31,25 +63,25 @@ function TenantDashboard() {
 
                         <div className="tenant-stat-card">
                             <h3>Products</h3>
-                            <strong>0</strong>
+                            <strong>{stats.products}</strong>
                             <p>Your store products</p>
                         </div>
 
                         <div className="tenant-stat-card">
                             <h3>Orders</h3>
-                            <strong>0</strong>
+                            <strong>{stats.orders}</strong>
                             <p>Total orders</p>
                         </div>
 
                         <div className="tenant-stat-card">
                             <h3>Customers</h3>
-                            <strong>0</strong>
+                            <strong>{stats.customers}</strong>
                             <p>Your customers</p>
                         </div>
 
                         <div className="tenant-stat-card">
                             <h3>Revenue</h3>
-                            <strong>₹ 0</strong>
+                           <strong>₹ {stats.revenue}</strong>
                             <p>Total revenue</p>
                         </div>
 
