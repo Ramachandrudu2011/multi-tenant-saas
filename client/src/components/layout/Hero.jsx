@@ -1,12 +1,20 @@
-import "./Hero.css";
 import { Link } from "react-router-dom";
-// import dashboardImg from "../../assets/images/dashboard-preview.png";
+import "./Hero.css";
 
 function Hero() {
   return (
-    <section className="hero">
+    <section id="home" className="hero">
+
+      {/* Background Effects */}
+
       <div className="blur-circle blur-one"></div>
-<div className="blur-circle blur-two"></div>
+
+      <div className="blur-circle blur-two"></div>
+
+
+      {/* =====================================
+          LEFT SIDE
+      ====================================== */}
 
       <div className="hero-left">
 
@@ -14,70 +22,170 @@ function Hero() {
           🚀 Modern Multi-Tenant SaaS Platform
         </span>
 
+
         <h1>
           Build Your
           <span> E-Commerce SaaS </span>
           Faster Than Ever
         </h1>
 
+
         <p>
-          Manage multiple stores, products, customers and orders
-          from one powerful dashboard with a modern SaaS experience.
+          Manage multiple stores, products, customers and
+          orders from one powerful dashboard with a modern
+          SaaS experience.
         </p>
+
+
+        {/* Buttons */}
 
         <div className="hero-buttons">
 
-  <Link to="/login" className="primary-btn">
-    Login
-  </Link>
+          <Link
+            to="/register"
+            className="primary-btn"
+          >
+            Get Started
+            <span>→</span>
+          </Link>
 
-  <Link to="/register" className="secondary-btn">
-    Register
-  </Link>
 
-</div>
+          <a
+            href="#features"
+            className="secondary-btn"
+          >
+            Explore Features
+          </a>
+
+        </div>
 
       </div>
+
+
+      {/* =====================================
+          RIGHT SIDE
+      ====================================== */}
 
       <div className="hero-right">
 
         <div className="dashboard-box">
-          
 
-          <h3>Business Overview</h3>
+          <div className="dashboard-heading">
 
-          <div className="stat-card">
-            <span>Total Revenue</span>
-            <h2>$24,500</h2>
+            <div>
+              <span>
+                SaaSHub Analytics
+              </span>
+
+              <h3>
+                Business Overview
+              </h3>
+            </div>
+
+            <div className="dashboard-status">
+              <span></span>
+              Live
+            </div>
+
           </div>
 
-          <div className="stat-card">
-            <span>Total Orders</span>
-            <h2>1,245</h2>
-          </div>
+
+          {/* Revenue */}
 
           <div className="stat-card">
-            <span>Customers</span>
-            <h2>845</h2>
+
+            <div className="stat-info">
+
+              <span>
+                Total Revenue
+              </span>
+
+              <small>
+                ↗ 12.5% this month
+              </small>
+
+            </div>
+
+            <h2>
+              $24,500
+            </h2>
+
           </div>
 
+
+          {/* Orders */}
+
           <div className="stat-card">
-            <span>Products</span>
-            <h2>125</h2>
+
+            <div className="stat-info">
+
+              <span>
+                Total Orders
+              </span>
+
+              <small>
+                ↗ 8.2% this month
+              </small>
+
+            </div>
+
+            <h2>
+              1,245
+            </h2>
+
+          </div>
+
+
+          {/* Customers */}
+
+          <div className="stat-card">
+
+            <div className="stat-info">
+
+              <span>
+                Customers
+              </span>
+
+              <small>
+                ↗ 15.4% this month
+              </small>
+
+            </div>
+
+            <h2>
+              845
+            </h2>
+
+          </div>
+
+
+          {/* Products */}
+
+          <div className="stat-card">
+
+            <div className="stat-info">
+
+              <span>
+                Products
+              </span>
+
+              <small>
+                Active products
+              </small>
+
+            </div>
+
+            <h2>
+              125
+            </h2>
+
           </div>
 
         </div>
 
-        {/* <img
-            src={dashboardImg}
-            alt="Dashboard Preview"
-            className="dashboard-image"
-          /> */}
-
       </div>
 
     </section>
-    
   );
 }
 

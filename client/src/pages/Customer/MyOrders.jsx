@@ -8,11 +8,17 @@ function MyOrders() {
 
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
+
+    // ================= Fetch My Orders =================
 
     const fetchOrders = async () => {
 
         try {
+
+            setLoading(true);
+            setError("");
 
             const res = await getMyOrders();
 
@@ -22,9 +28,11 @@ function MyOrders() {
 
         } catch (err) {
 
-            console.log(
-                "My Orders Error:",
-                err
+            console.log("My Orders Error:", err);
+
+            setError(
+                err.response?.data?.message ||
+                "Unable to load your orders."
             );
 
         } finally {
@@ -43,20 +51,53 @@ function MyOrders() {
     }, []);
 
 
+    // ================= Status Class =================
+
     const getStatusClass = (status) => {
 
         return status
             ?.toLowerCase()
-            .replace(" ", "-");
+            .replace(/\s+/g, "-");
+
+    };
+
+
+    // ================= Status Icon =================
+
+    const getStatusIcon = (status) => {
+
+        switch (status) {
+
+            case "Pending":
+                return "⏳";
+
+            case "Processing":
+                return "🔄";
+
+            case "Delivered":
+                return "✅";
+
+            case "Cancelled":
+                return "❌";
+
+            default:
+                return "📦";
+
+        }
 
     };
 
 
     return (
+
         <>
+
             <CustomerNavbar />
 
+
             <div className="my-orders-page">
+
+                {/* ================= Header ================= */}
 
                 <div className="my-orders-header">
 
@@ -79,83 +120,229 @@ function MyOrders() {
                 </div>
 
 
-                {loading ? (
+                {/* ================= Loading ================= */}
+
+                {loading && (
 
                     <div className="orders-loading">
-                        <h2>
-                            Loading Orders...
-                        </h2>
-                    </div>
 
-                ) : orders.length === 0 ? (
-
-                    <div className="no-orders">
-
-                        <div className="no-orders-icon">
-                            📦
+                        <div className="loading-icon">
+                            ⏳
                         </div>
 
                         <h2>
-                            No Orders Yet
+                            Loading Orders...
                         </h2>
 
                         <p>
-                            You haven't placed any orders yet.
+                            Please wait while we fetch your orders.
                         </p>
 
                     </div>
 
-                ) : (
+                )}
 
-                    <div className="orders-list">
 
-                        {orders.map((order) => (
+                {/* ================= Error ================= */}
 
-                            <div
-                                className="order-card"
-                                key={order.id}
+                {!loading && error && (
+
+                    <div className="no-orders">
+
+                        <div className="no-orders-icon">
+                            ⚠️
+                        </div>
+
+                        <h2>
+                            Unable to Load Orders
+                        </h2>
+
+                        <p>
+                            {error}
+                        </p>
+
+                        <button
+                            className="retry-orders-btn"
+                            onClick={fetchOrders}
+                        >
+                            Try Again
+                        </button>
+
+                    </div>
+
+                )}
+
+
+                {/* ================= No Orders ================= */}
+
+                {!loading &&
+                    !error &&
+                    orders.length === 0 && (
+
+                        <div className="no-orders">
+
+                            <div className="no-orders-icon">
+                                📦
+                            </div>
+
+                            <h2>
+                                No Orders Yet
+                            </h2>
+
+                            <p>
+                                You haven't placed any orders yet.
+                            </p>
+
+                            <a
+                                href="/store"
+                                className="shop-now-btn"
                             >
+                                Start Shopping
+                            </a>
 
-                                <div className="order-top">
+                        </div>
 
-                                    <div>
+                    )}
 
-                                        <span className="order-label">
-                                            Order ID
+
+                {/* ================= Orders ================= */}
+
+                {!loading &&
+                    !error &&
+                    orders.length > 0 && (
+
+                        <div className="orders-list">
+
+                            {orders.map((order) => (
+
+                                <div
+                                    className="order-card"
+                                    key={order.id}
+                                >
+
+                                    {/* Order Header */}
+
+                                    <div className="order-top">
+
+                                        <div>
+
+                                            <span className="order-label">
+                                                Order ID
+                                            </span>
+
+                                            <h3>
+                                                #ORD{order.id}
+                                            </h3>
+
+                                        </div>
+
+
+                                        <span
+                                            className={`order-status ${getStatusClass(
+                                                order.status
+                                            )}`}
+                                        >
+
+                                            {getStatusIcon(order.status)}
+
+                                            {" "}
+
+                                            {order.status}
+
                                         </span>
-
-                                        <h3>
-                                            #ORD{order.id}
-                                        </h3>
 
                                     </div>
 
 
-                                    <span
-                                        className={`order-status ${getStatusClass(order.status)}`}
-                                    >
-                                        {order.status}
-                                    </span>
+                                    {/* Order Details */}
 
-                                </div>
+                                    <div className="order-details">
 
 
-                                <div className="order-details">
+                                        {/* Product */}
 
-                                    <div className="order-product">
+                                        <div className="order-product">
 
-                                        <div className="order-product-icon">
-                                            📦
+                                            <div className="order-product-icon">
+                                                📦
+                                            </div>
+
+                                            <div>
+
+                                                <span>
+                                                    Product
+                                                </span>
+
+                                                <strong>
+                                                    {order.product_name}
+                                                </strong>
+
+                                            </div>
+
                                         </div>
 
-                                        <div>
+
+                                        {/* Quantity */}
+
+                                        <div className="order-info">
 
                                             <span>
-                                                Product
+                                                Quantity
                                             </span>
 
                                             <strong>
-                                                {order.product_name}
+                                                {order.quantity}
+                                            </strong>
+
+                                        </div>
+
+
+                                        {/* Total */}
+
+                                        <div className="order-info">
+
+                                            <span>
+                                                Total
+                                            </span>
+
+                                            <strong>
+                                                ₹{" "}
+                                                {Number(
+                                                    order.total_price
+                                                ).toLocaleString(
+                                                    "en-IN"
+                                                )}
+                                            </strong>
+
+                                        </div>
+
+
+                                        {/* Date */}
+
+                                        <div className="order-info">
+
+                                            <span>
+                                                Date
+                                            </span>
+
+                                            <strong>
+
+                                                {order.created_at
+
+                                                    ? new Date(
+                                                        order.created_at
+                                                    ).toLocaleDateString(
+                                                        "en-IN",
+                                                        {
+                                                            day: "2-digit",
+                                                            month: "short",
+                                                            year: "numeric",
+                                                        }
+                                                    )
+
+                                                    : "-"
+                                                }
+
                                             </strong>
 
                                         </div>
@@ -163,63 +350,114 @@ function MyOrders() {
                                     </div>
 
 
-                                    <div className="order-info">
+                                    {/* Status Tracking */}
 
-                                        <span>
-                                            Quantity
-                                        </span>
+                                    <div className="order-tracking">
 
-                                        <strong>
-                                            {order.quantity}
-                                        </strong>
+                                        <div
+                                            className={`tracking-step ${
+                                                ["Pending", "Processing", "Delivered"]
+                                                    .includes(order.status)
+                                                    ? "active"
+                                                    : ""
+                                            }`}
+                                        >
+
+                                            <span>
+                                                1
+                                            </span>
+
+                                            <p>
+                                                Order Placed
+                                            </p>
+
+                                        </div>
+
+
+                                        <div
+                                            className={`tracking-line ${
+                                                ["Processing", "Delivered"]
+                                                    .includes(order.status)
+                                                    ? "active"
+                                                    : ""
+                                            }`}
+                                        />
+
+
+                                        <div
+                                            className={`tracking-step ${
+                                                ["Processing", "Delivered"]
+                                                    .includes(order.status)
+                                                    ? "active"
+                                                    : ""
+                                            }`}
+                                        >
+
+                                            <span>
+                                                2
+                                            </span>
+
+                                            <p>
+                                                Processing
+                                            </p>
+
+                                        </div>
+
+
+                                        <div
+                                            className={`tracking-line ${
+                                                order.status === "Delivered"
+                                                    ? "active"
+                                                    : ""
+                                            }`}
+                                        />
+
+
+                                        <div
+                                            className={`tracking-step ${
+                                                order.status === "Delivered"
+                                                    ? "active"
+                                                    : ""
+                                            }`}
+                                        >
+
+                                            <span>
+                                                3
+                                            </span>
+
+                                            <p>
+                                                Delivered
+                                            </p>
+
+                                        </div>
 
                                     </div>
 
 
-                                    <div className="order-info">
+                                    {/* Cancelled */}
 
-                                        <span>
-                                            Total
-                                        </span>
+                                    {order.status === "Cancelled" && (
 
-                                        <strong>
-                                            ₹ {Number(order.total_price).toLocaleString("en-IN")}
-                                        </strong>
+                                        <div className="cancelled-message">
 
-                                    </div>
+                                            ❌ This order has been cancelled.
 
+                                        </div>
 
-                                    <div className="order-info">
-
-                                        <span>
-                                            Date
-                                        </span>
-
-                                        <strong>
-                                            {order.created_at
-                                                ? new Date(
-                                                    order.created_at
-                                                ).toLocaleDateString(
-                                                    "en-IN"
-                                                )
-                                                : "-"
-                                            }
-                                        </strong>
-
-                                    </div>
+                                    )}
 
                                 </div>
 
-                            </div>
+                            ))}
 
-                        ))}
+                        </div>
 
-                    </div>
-
-                )}
+                    )}
 
             </div>
+
         </>
+
     );
 
 }

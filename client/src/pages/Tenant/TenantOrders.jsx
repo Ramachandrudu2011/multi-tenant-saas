@@ -169,6 +169,76 @@ function TenantOrders() {
 
     };
 
+    const handleStatusChange = async (order) => {
+
+        let nextStatus = "";
+
+        if (order.status === "Pending") {
+            nextStatus = "Processing";
+        }
+        else if (order.status === "Processing") {
+            nextStatus = "Delivered";
+        }
+        else {
+            return;
+        }
+
+        try {
+
+            await updateOrder(order.id, {
+                customer_name: order.customer_name,
+                product_name: order.product_name,
+                quantity: order.quantity,
+                total_price: order.total_price,
+                status: nextStatus,
+            });
+
+            alert(`Order status changed to ${nextStatus}`);
+
+            fetchOrders();
+
+        } catch (err) {
+
+            console.log("STATUS UPDATE ERROR:", err);
+
+            alert("Failed to update order status");
+
+        }
+    };
+
+    const handleCancelOrder = async (order) => {
+
+        if (order.status === "Delivered" || order.status === "Cancelled") {
+            return;
+        }
+
+        if (!window.confirm("Cancel this order?")) {
+            return;
+        }
+
+        try {
+
+            await updateOrder(order.id, {
+                customer_name: order.customer_name,
+                product_name: order.product_name,
+                quantity: order.quantity,
+                total_price: order.total_price,
+                status: "Cancelled",
+            });
+
+            alert("Order Cancelled");
+
+            fetchOrders();
+
+        } catch (err) {
+
+            console.log("CANCEL ORDER ERROR:", err);
+
+            alert("Failed to cancel order");
+
+        }
+    };
+
 
     return (
 
@@ -191,91 +261,6 @@ function TenantOrders() {
                         <p>
                             Manage orders for your store.
                         </p>
-
-
-                        {/* ================= FORM ================= */}
-
-                        <form
-                            onSubmit={handleSubmit}
-                            className="tenant-form"
-                        >
-
-                            <input
-                                type="text"
-                                name="customer_name"
-                                placeholder="Customer Name"
-                                value={formData.customer_name}
-                                onChange={handleChange}
-                                required
-                            />
-
-
-                            <input
-                                type="text"
-                                name="product_name"
-                                placeholder="Product Name"
-                                value={formData.product_name}
-                                onChange={handleChange}
-                                required
-                            />
-
-
-                            <input
-                                type="number"
-                                name="quantity"
-                                placeholder="Quantity"
-                                value={formData.quantity}
-                                onChange={handleChange}
-                                required
-                            />
-
-
-                            <input
-                                type="number"
-                                name="total_price"
-                                placeholder="Total Price"
-                                value={formData.total_price}
-                                onChange={handleChange}
-                                required
-                            />
-
-
-                            <select
-                                name="status"
-                                value={formData.status}
-                                onChange={handleChange}
-                            >
-
-                                <option value="Pending">
-                                    Pending
-                                </option>
-
-                                <option value="Processing">
-                                    Processing
-                                </option>
-
-                                <option value="Delivered">
-                                    Delivered
-                                </option>
-
-                                <option value="Cancelled">
-                                    Cancelled
-                                </option>
-
-                            </select>
-
-
-                            <button type="submit">
-
-                                {editId
-                                    ? "Update Order"
-                                    : "Add Order"
-                                }
-
-                            </button>
-
-                        </form>
-
 
                         {/* ================= TABLE ================= */}
 
@@ -351,26 +336,70 @@ function TenantOrders() {
                                                 {order.status}
                                             </td>
 
-                                            <td>
+                                            <td className="order-actions">
 
-                                                <button
-                                                    className="edit-btn"
-                                                    onClick={() =>
-                                                        handleEdit(order)
-                                                    }
-                                                >
-                                                    Edit
-                                                </button>
+                                                {order.status === "Pending" && (
+
+                                                    <>
+
+                                                        <button
+                                                            className="status-btn processing-btn"
+                                                            onClick={() => handleStatusChange(order)}
+                                                        >
+                                                            Start Processing
+                                                        </button>
+
+                                                        <button
+                                                            className="status-btn cancel-btn"
+                                                            onClick={() => handleCancelOrder(order)}
+                                                        >
+                                                            Cancel
+                                                        </button>
+
+                                                    </>
+
+                                                )}
 
 
-                                                <button
-                                                    className="delete-btn"
-                                                    onClick={() =>
-                                                        handleDelete(order.id)
-                                                    }
-                                                >
-                                                    Delete
-                                                </button>
+                                                {order.status === "Processing" && (
+
+                                                    <>
+
+                                                        <button
+                                                            className="status-btn delivered-btn"
+                                                            onClick={() => handleStatusChange(order)}
+                                                        >
+                                                            Mark Delivered
+                                                        </button>
+
+                                                        <button
+                                                            className="status-btn cancel-btn"
+                                                            onClick={() => handleCancelOrder(order)}
+                                                        >
+                                                            Cancel
+                                                        </button>
+
+                                                    </>
+
+                                                )}
+
+
+                                                {order.status === "Delivered" && (
+
+                                                    <span className="completed-status">
+                                                        ✓ Completed
+                                                    </span>
+
+                                                )}
+
+
+                                                {order.status === "Cancelled" && (
+
+                                                    <span className="cancelled-status">
+                                                        ✕ Cancelled
+                                                    </span>
+
+                                                )}
 
                                             </td>
 

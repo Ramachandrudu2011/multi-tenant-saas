@@ -62,27 +62,7 @@ function TenantSidebar() {
                     👥 Customers
                 </Link>
 
-                <Link
-                    to="/subscription"
-                    className={
-                        location.pathname === "/subscription"
-                            ? "tenant-nav-item active"
-                            : "tenant-nav-item"
-                    }
-                >
-                    💳 Subscription
-                </Link>
-
-                <Link
-                    to="/settings"
-                    className={
-                        location.pathname === "/settings"
-                            ? "tenant-nav-item active"
-                            : "tenant-nav-item"
-                    }
-                >
-                    ⚙️ Settings
-                </Link>
+                
 
             </nav>
 

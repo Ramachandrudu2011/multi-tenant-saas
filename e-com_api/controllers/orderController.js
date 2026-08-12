@@ -81,6 +81,10 @@ exports.addOrder = (req, res) => {
 
 
             const tenant_id = product.tenant_id;
+            const customer_id =
+    req.user.role === "customer"
+        ? req.user.id
+        : null;
 
 
             if (!tenant_id) {
@@ -96,23 +100,25 @@ exports.addOrder = (req, res) => {
             // Create Order
             db.query(
                 `INSERT INTO orders
-                (
-                    tenant_id,
-                    customer_name,
-                    product_name,
-                    quantity,
-                    total_price,
-                    status
-                )
-                VALUES (?, ?, ?, ?, ?, ?)`,
+(
+    tenant_id,
+    customer_id,
+    customer_name,
+    product_name,
+    quantity,
+    total_price,
+    status
+)
+VALUES (?, ?, ?, ?, ?, ?, ?)`,
                 [
-                    tenant_id,
-                    customer_name,
-                    product.product_name,
-                    quantity,
-                    total_price,
-                    status || "Pending",
-                ],
+    tenant_id,
+    customer_id,
+    customer_name,
+    product.product_name,
+    quantity,
+    total_price,
+    status || "Pending",
+],
                 (err, result) => {
 
                     if (err) {
@@ -417,49 +423,3 @@ exports.getMyOrders = (req, res) => {
     );
 };
 
-// ================= Customer My Orders =================
-
-exports.getMyOrders = (req, res) => {
-
-    const customer_id = req.user.id;
-
-    if (!customer_id) {
-        return res.status(400).json({
-            success: false,
-            message: "Customer ID not found",
-        });
-    }
-
-    db.query(
-        `SELECT
-            id,
-            product_name,
-            quantity,
-            total_price,
-            status,
-            created_at
-         FROM orders
-         WHERE customer_id = ?
-         ORDER BY id DESC`,
-        [customer_id],
-        (err, result) => {
-
-            if (err) {
-
-                console.log("MY ORDERS ERROR:", err);
-
-                return res.status(500).json({
-                    success: false,
-                    message: "Failed to fetch orders",
-                });
-
-            }
-
-            res.json({
-                success: true,
-                orders: result,
-            });
-
-        }
-    );
-};

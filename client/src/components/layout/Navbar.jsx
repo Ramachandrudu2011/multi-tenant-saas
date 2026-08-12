@@ -4,26 +4,46 @@ import "./Navbar.css";
 function Navbar() {
   return (
     <nav className="navbar">
-      <div className="logo">
+
+      {/* Logo */}
+
+      <Link to="/" className="navbar-logo">
         SaaS<span>Hub</span>
+      </Link>
+
+
+      {/* Navigation */}
+
+      <div className="navbar-links">
+
+        <a href="#home">
+          Home
+        </a>
+
+        <a href="#features">
+          Features
+        </a>
+
+        <a href="#pricing">
+          Pricing
+        </a>
+
+        <a href="#contact">
+          Contact
+        </a>
+
       </div>
 
-      <ul className="nav-links">
-        <li><Link to="/">Home</Link></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
 
-      <div className="nav-buttons">
-        <Link to="/login" className="login-btn">
-          Login
-        </Link>
+      {/* Get Started */}
 
-        <button className="start-btn">
-          Get Started
-        </button>
-      </div>
+      <Link
+        to="/register"
+        className="get-started-btn"
+      >
+        Get Started
+      </Link>
+
     </nav>
   );
 }

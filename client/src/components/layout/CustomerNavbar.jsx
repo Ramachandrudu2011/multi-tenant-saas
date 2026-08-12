@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { useCart } from "../../context/CartContext";    
+import { useCart } from "../../context/CartContext";
 import "./CustomerNavbar.css";
 
 function CustomerNavbar() {
@@ -40,10 +40,13 @@ function CustomerNavbar() {
                 </Link>
 
                 <Link to="/cart" className="cart-link">
-    🛒 Cart
-    <span className="cart-count">
-        {cartCount}
-    </span>
+                    🛒 Cart
+                    <span className="cart-count">
+                        {cartCount}
+                    </span>
+                </Link>
+                <Link to="/my-orders">
+     My Orders
 </Link>
 
             </nav>
