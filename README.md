@@ -1,99 +1,224 @@
-# 🌿 Yashvir Work Branch
+# Multi-Tenant SaaS Management System
 
-## Branch Name
+A full-stack Multi-Tenant SaaS Management System built using React.js, Node.js, Express.js and MySQL.
 
-`yashvir-work`
+The platform allows an Admin to manage multiple Tenants, while each Tenant manages its own products, customers and orders. Customers can browse products, place orders and track their orders.
 
-This branch contains the development work completed by **Yashvir Singh Parihar** for the Multi-Tenant SaaS project.
 
----
+## Project Overview
 
-## 👨‍💻 Developer
+The system provides three main roles:
 
-**Yashvir Singh Parihar**
+- Admin – Manages the complete SaaS platform and Tenants.
+- Tenant – Manages its own store, products, customers and orders.
+- Customer – Browses products, places orders and tracks order history.
 
----
 
-## ✅ Features Implemented
+## Main Features
 
-### 🔐 Authentication
-- User Registration
-- User Login
-- JWT Authentication
-- Password Encryption (BCrypt)
-- Role-Based Authentication
+### Admin
 
-### 📊 Admin Dashboard
-- Responsive Sidebar
-- Dashboard Header
-- Dashboard Cards
-- Protected Routes
+- Admin Dashboard
+- Platform Statistics
+- Tenant Management
+- Add, Edit and Delete Tenants
+- Activate and Suspend Tenants
+- Users, Products and Orders Overview
+- Revenue Overview
+- Subscription Plan Overview
 
-### 🏢 Tenant Management (CRUD)
-- Add Tenant
-- View All Tenants
-- Update Tenant
-- Delete Tenant
-- Form Validation
-- Axios API Integration
-- MySQL Database Integration
+### Tenant
 
-### ⚙️ Backend
-- REST API Development
-- Express.js Routing
-- Controller-Based Architecture
-- MySQL Database Configuration
-- Error Handling
-- Environment Variable Configuration
-
-### 💻 Frontend
-- React.js Components
-- React Router DOM
-- Axios Service Layer
-- Responsive UI
-- Reusable Components
-- React Hooks
-
-### 🗄️ Database
-- User Table
-- Tenant Table
-- CRUD SQL Queries
-- Database Connectivity
-
-### 🐞 Bug Fixes
-- Fixed React Import/Export Issues
-- Fixed API Integration Errors
-- Fixed CRUD Operation Issues
-- Fixed Routing Issues
-- Fixed MySQL Connection Issues
-
----
-
-## 📈 Current Progress
-
-| Module | Status |
-|--------|--------|
-| Authentication | ✅ Completed |
-| Admin Dashboard | ✅ Completed |
-| Tenant CRUD | ✅ Completed |
-| Product Module | 🚧 In Progress |
-| Orders Module | ⏳ Pending |
-| Subscription Module | ⏳ Pending |
-
----
-
-## 🚀 Next Goals
-
-- Product CRUD
+- Tenant Dashboard
+- Product CRUD Management
+- Customer Management
 - Order Management
-- Subscription Management
-- Reports & Analytics
-- User Profile Management
+- Order Status Management
+- Revenue and Business Statistics
+- Tenant-specific Data Access
 
----
+### Customer
 
-## 📌 Branch Status
+- Customer Registration and Login
+- Browse Products
+- Place Orders
+- My Orders
+- Order History
+- Order Status Tracking
+- Logout
 
-**Current Branch:** `yashvir-work`
 
-**Maintained By:** **Yashvir Singh Parihar**
+## Authentication and Security
+
+- JWT Authentication
+- BCrypt Password Encryption
+- Role-Based Access Control
+- Protected Routes
+- Admin, Tenant and Customer Roles
+- Suspended Tenant Login Restriction
+- Tenant-specific Data Handling
+
+
+## Order Management
+
+Tenants can manage customer orders using the following statuses:
+
+Pending → Processing → Delivered
+
+Orders can also be cancelled when required.
+
+Customers can view their order status from the My Orders section.
+
+
+## Multi-Tenant Architecture
+
+Each Tenant has its own business data identified using tenant_id.
+
+Tenant A
+- Products
+- Customers
+- Orders
+
+Tenant B
+- Products
+- Customers
+- Orders
+
+This keeps Tenant business data logically separated.
+
+
+## Database
+
+The project uses MySQL.
+
+Main Tables:
+
+- users
+- tenants
+- products
+- orders
+
+User Roles:
+
+- admin
+- tenant
+- customer
+
+
+## Technology Stack
+
+### Frontend
+
+- React.js
+- Vite
+- React Router DOM
+- Axios
+- JavaScript
+- CSS
+
+### Backend
+
+- Node.js
+- Express.js
+- REST APIs
+- JWT
+- BCrypt
+
+### Database
+
+- MySQL
+- MySQL2
+
+### Tools
+
+- Git
+- GitHub
+- VS Code
+- npm
+- Nodemon
+
+
+## Project Architecture
+
+React.js Frontend
+        |
+      Axios
+        |
+Express.js REST API
+        |
+Authentication and Middleware
+        |
+      MySQL
+
+
+## Project Structure
+
+client/
+    components/
+    pages/
+        admin/
+        tenant/
+        customer/
+    services/
+    App.jsx
+
+server/
+    config/
+    controllers/
+    middleware/
+    routes/
+    server.js
+
+
+## Setup
+
+### Backend
+
+cd server
+npm install
+npm run dev
+
+### Frontend
+
+cd client
+npm install
+npm run dev
+
+
+## Environment Variables
+
+Create a .env file in the backend:
+
+PORT=5000
+JWT_SECRET=your_jwt_secret
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=your_database
+
+
+## Project Status
+
+Authentication             - Completed
+Admin Module               - Completed
+Tenant Management          - Completed
+Tenant Dashboard           - Completed
+Product Management         - Completed
+Customer Management        - Completed
+Order Management           - Completed
+Customer Module            - Completed
+My Orders                  - Completed
+Role-Based Access          - Completed
+MySQL Integration          - Completed
+REST APIs                  - Completed
+
+Overall Project Status: COMPLETED
+
+
+## Developer
+
+Yashvir Singh Parihar
+
+Branch: yashvir-work
+
+This branch contains the complete development work for the Multi-Tenant SaaS Management System.
