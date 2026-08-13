@@ -67,67 +67,156 @@ exports.register = async (req, res) => {
 // ================= Login =================
 
 exports.login = (req, res) => {
-  const { email, password } = req.body;
 
-  if (!email || !password) {
-    return res.status(400).json({
-      success: false,
-      message: "Email and Password are required",
-    });
-  }
+    const { email, password } = req.body;
 
-  db.query(
-    "SELECT * FROM users WHERE email = ?",
-    [email],
-    async (err, result) => {
-      if (err) {
-        console.log(err);
-        return res.status(500).json(err);
-      }
-
-      if (result.length === 0) {
-        return res.status(404).json({
-          success: false,
-          message: "User not found",
+    if (!email || !password) {
+        return res.status(400).json({
+            success: false,
+            message: "Email and Password are required",
         });
-      }
-
-      const user = result[0];
-
-      const isMatch = await bcrypt.compare(password, user.password);
-
-      if (!isMatch) {
-        return res.status(401).json({
-          success: false,
-          message: "Invalid Password",
-        });
-      }
-
-      const token = jwt.sign(
-  {
-    id: user.id,
-    email: user.email,
-    role: user.role,
-    tenant_id: user.tenant_id,
-  },
-  process.env.JWT_SECRET,
-  {
-    expiresIn: "7d",
-  }
-);
-
-      res.status(200).json({
-        success: true,
-        message: "Login Successful",
-        token,
-       user: {
-  id: user.id,
-  name: user.name,
-  email: user.email,
-  role: user.role,
-  tenant_id: user.tenant_id,
-},
-      });
     }
-  );
+
+    db.query(
+        "SELECT * FROM users WHERE email = ?",
+        [email],
+        async (err, result) => {
+
+            if (err) {
+                console.log("LOGIN ERROR:", err);
+
+                return res.status(500).json({
+                    success: false,
+                    message: "Login failed",
+                });
+            }
+
+            if (result.length === 0) {
+                return res.status(404).json({
+                    success: false,
+                    message: "User not found",
+                });
+            }
+
+            const user = result[0];
+
+            // ================= Password Check =================
+
+            const isMatch = await bcrypt.compare(
+                password,
+                user.password
+            );
+
+            if (!isMatch) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Invalid Password",
+                });
+            }
+
+
+            // ================= Tenant Status Check =================
+
+            if (user.role === "tenant") {
+
+                if (!user.tenant_id) {
+                    return res.status(403).json({
+                        success: false,
+                        message: "Tenant account is not properly configured",
+                    });
+                }
+
+                db.query(
+                    "SELECT status FROM tenants WHERE id = ?",
+                    [user.tenant_id],
+                    (tenantErr, tenantResult) => {
+
+                        if (tenantErr) {
+
+                            console.log(
+                                "TENANT STATUS ERROR:",
+                                tenantErr
+                            );
+
+                            return res.status(500).json({
+                                success: false,
+                                message: "Failed to verify tenant status",
+                            });
+                        }
+
+                        if (tenantResult.length === 0) {
+                            return res.status(404).json({
+                                success: false,
+                                message: "Tenant not found",
+                            });
+                        }
+
+                        const tenant = tenantResult[0];
+
+
+                        // Tenant Suspended
+                        if (tenant.status === "Suspended") {
+
+                            return res.status(403).json({
+                                success: false,
+                                message:
+                                    "Your account has been suspended by the administrator.",
+                            });
+                        }
+
+
+                        // Tenant Active
+                        createTokenAndLogin(user, res);
+
+                    }
+                );
+
+            } else {
+
+                // Customer / Admin
+                createTokenAndLogin(user, res);
+
+            }
+
+        }
+    );
 };
+
+
+// ================= Create Token =================
+
+function createTokenAndLogin(user, res) {
+
+    const token = jwt.sign(
+        {
+            id: user.id,
+            email: user.email,
+            role: user.role,
+            tenant_id: user.tenant_id,
+        },
+        process.env.JWT_SECRET,
+        {
+            expiresIn: "7d",
+        }
+    );
+
+
+    res.status(200).json({
+
+        success: true,
+
+        message: "Login Successful",
+
+        token,
+
+        user: {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+            tenant_id: user.tenant_id,
+        },
+
+    });
+
+}

@@ -1,12 +1,25 @@
 import { useEffect, useState } from "react";
-import { addTenant, getTenants, updateTenant, deleteTenant } from "../../services/tenant";
+
+import {
+    addTenant,
+    getTenants,
+    updateTenant,
+    deleteTenant,
+    suspendTenant,
+    activateTenant,
+} from "../../services/tenant";
+
 import Sidebar from "../../components/layout/Sidebar";
 import Header from "../../components/layout/Header";
+
 import "./Dashboard.css";
 
+
 function Tenants() {
+
     const [tenants, setTenants] = useState([]);
     const [editId, setEditId] = useState(null);
+
 
     const [formData, setFormData] = useState({
         company_name: "",
@@ -17,65 +30,115 @@ function Tenants() {
         plan: "Basic",
     });
 
+
+    // ================= Fetch Tenants =================
+
+    const fetchTenants = async () => {
+
+        try {
+
+            const res = await getTenants();
+
+            setTenants(res.data);
+
+        } catch (err) {
+
+            console.log("FETCH TENANTS ERROR:", err);
+
+        }
+
+    };
+
+
+    useEffect(() => {
+
+        fetchTenants();
+
+    }, []);
+
+
+    // ================= Handle Input =================
+
     const handleChange = (e) => {
+
         setFormData({
             ...formData,
             [e.target.name]: e.target.value,
         });
+
     };
 
-    const fetchTenants = async () => {
+
+    // ================= Add / Update =================
+
+    const handleSubmit = async (e) => {
+
+        e.preventDefault();
+
         try {
-            const res = await getTenants();
-            setTenants(res.data);
+
+            if (editId) {
+
+                await updateTenant(editId, formData);
+
+                alert("Tenant Updated Successfully");
+
+                setEditId(null);
+
+            } else {
+
+                await addTenant(formData);
+
+                alert("Tenant Added Successfully");
+
+            }
+
+
+            setFormData({
+                company_name: "",
+                owner_name: "",
+                email: "",
+                phone: "",
+                address: "",
+                plan: "Basic",
+            });
+
+
+            fetchTenants();
+
         } catch (err) {
-            console.log(err);
+
+            console.log("TENANT SAVE ERROR:", err);
+
+            alert("Something went wrong");
+
         }
+
     };
 
-    useEffect(() => {
-        fetchTenants();
-    }, []);
 
-   const handleSubmit = async (e) => {
-    e.preventDefault();
+    // ================= Edit =================
 
-    try {
+    const handleEdit = (tenant) => {
 
-        if (editId) {
-
-            await updateTenant(editId, formData);
-
-            alert("Tenant Updated");
-
-            setEditId(null);
-
-        } else {
-
-            await addTenant(formData);
-
-            alert("Tenant Added");
-
-        }
+        setEditId(tenant.id);
 
         setFormData({
-            company_name: "",
-            owner_name: "",
-            email: "",
-            phone: "",
-            address: "",
-            plan: "Basic",
+
+            company_name: tenant.company_name || "",
+            owner_name: tenant.owner_name || "",
+            email: tenant.email || "",
+            phone: tenant.phone || "",
+            address: tenant.address || "",
+            plan: tenant.plan || "Basic",
+
         });
 
-        fetchTenants();
+    };
 
-    } catch (err) {
 
-        console.log(err);
-        alert("Something went wrong");
+    // ================= Delete =================
 
-    }
-};
     const handleDelete = async (id) => {
 
         const confirmDelete = window.confirm(
@@ -83,6 +146,7 @@ function Tenants() {
         );
 
         if (!confirmDelete) return;
+
 
         try {
 
@@ -94,7 +158,7 @@ function Tenants() {
 
         } catch (err) {
 
-            console.log(err);
+            console.log("DELETE TENANT ERROR:", err);
 
             alert("Delete Failed");
 
@@ -102,47 +166,136 @@ function Tenants() {
 
     };
 
-    const handleEdit = (tenant) => {
+    const handleStatusChange = async (tenant) => {
+        try {
 
-        setEditId(tenant.id);
+            const newStatus =
+                tenant.status === "Active"
+                    ? "Suspended"
+                    : "Active";
 
-        setFormData({
-            company_name: tenant.company_name,
-            owner_name: tenant.owner_name,
-            email: tenant.email,
-            phone: tenant.phone,
-            address: tenant.address,
-            plan: tenant.plan,
-        });
+            await updateTenant(tenant.id, {
+                company_name: tenant.company_name,
+                owner_name: tenant.owner_name,
+                email: tenant.email,
+                phone: tenant.phone,
+                address: tenant.address,
+                plan: tenant.plan,
+                status: newStatus,
+            });
+
+            alert(
+                newStatus === "Active"
+                    ? "Tenant Activated Successfully"
+                    : "Tenant Suspended Successfully"
+            );
+
+            fetchTenants();
+
+        } catch (err) {
+
+            console.log(err);
+
+            alert("Status Update Failed");
+
+        }
+    };
+    // ================= Suspend =================
+
+    const handleSuspend = async (id) => {
+
+        const confirmSuspend = window.confirm(
+            "Are you sure you want to suspend this tenant?"
+        );
+
+        if (!confirmSuspend) return;
+
+
+        try {
+
+            await suspendTenant(id);
+
+            alert("Tenant Suspended Successfully");
+
+            fetchTenants();
+
+        } catch (err) {
+
+            console.log("SUSPEND TENANT ERROR:", err);
+
+            alert("Failed to suspend tenant");
+
+        }
+
+    };
+
+
+    // ================= Activate =================
+
+    const handleActivate = async (id) => {
+
+        const confirmActivate = window.confirm(
+            "Are you sure you want to activate this tenant?"
+        );
+
+        if (!confirmActivate) return;
+
+
+        try {
+
+            await activateTenant(id);
+
+            alert("Tenant Activated Successfully");
+
+            fetchTenants();
+
+        } catch (err) {
+
+            console.log("ACTIVATE TENANT ERROR:", err);
+
+            alert("Failed to activate tenant");
+
+        }
 
     };
 
 
     return (
+
         <div className="admin-layout">
 
             <Sidebar />
+
 
             <main className="admin-main">
 
                 <Header />
 
+
                 <div className="dashboard-content">
 
                     <div className="dashboard-panel">
 
+
                         <h2>Tenant Management</h2>
 
-                        <form className="tenant-form" onSubmit={handleSubmit}>
+
+                        {/* ================= Tenant Form ================= */}
+
+                        <form
+                            className="tenant-form"
+                            onSubmit={handleSubmit}
+                        >
+
                             <input
                                 type="text"
                                 name="company_name"
                                 placeholder="Company Name"
                                 value={formData.company_name}
                                 onChange={handleChange}
+                                required
                             />
 
-                            <br /><br />
 
                             <input
                                 type="text"
@@ -150,9 +303,9 @@ function Tenants() {
                                 placeholder="Owner Name"
                                 value={formData.owner_name}
                                 onChange={handleChange}
+                                required
                             />
 
-                            <br /><br />
 
                             <input
                                 type="email"
@@ -160,9 +313,9 @@ function Tenants() {
                                 placeholder="Email"
                                 value={formData.email}
                                 onChange={handleChange}
+                                required
                             />
 
-                            <br /><br />
 
                             <input
                                 type="text"
@@ -172,7 +325,6 @@ function Tenants() {
                                 onChange={handleChange}
                             />
 
-                            <br /><br />
 
                             <textarea
                                 name="address"
@@ -181,59 +333,149 @@ function Tenants() {
                                 onChange={handleChange}
                             />
 
-                            <br /><br />
 
                             <select
                                 name="plan"
                                 value={formData.plan}
                                 onChange={handleChange}
                             >
-                                <option>Basic</option>
-                                <option>Premium</option>
-                                <option>Enterprise</option>
+
+                                <option value="Basic">
+                                    Basic
+                                </option>
+
+                                <option value="Premium">
+                                    Premium
+                                </option>
+
+                                <option value="Enterprise">
+                                    Enterprise
+                                </option>
+
                             </select>
 
-                            <br /><br />
 
                             <button type="submit">
-                                Add Tenant
+
+                                {editId
+                                    ? "Update Tenant"
+                                    : "Add Tenant"
+                                }
+
                             </button>
+
+
+                            {editId && (
+
+                                <button
+                                    type="button"
+                                    onClick={() => {
+
+                                        setEditId(null);
+
+                                        setFormData({
+                                            company_name: "",
+                                            owner_name: "",
+                                            email: "",
+                                            phone: "",
+                                            address: "",
+                                            plan: "Basic",
+                                        });
+
+                                    }}
+                                >
+                                    Cancel Edit
+                                </button>
+
+                            )}
 
                         </form>
 
+
+                        {/* ================= Tenant Table ================= */}
+
                         <table className="tenant-table">
+
                             <thead>
+
                                 <tr>
+
                                     <th>ID</th>
+
                                     <th>Company</th>
+
                                     <th>Owner</th>
+
                                     <th>Email</th>
+
                                     <th>Phone</th>
+
                                     <th>Plan</th>
+
                                     <th>Status</th>
+
                                     <th>Action</th>
+
                                 </tr>
+
                             </thead>
+
 
                             <tbody>
 
                                 {tenants.map((tenant) => (
+
                                     <tr key={tenant.id}>
-                                        <td>{tenant.id}</td>
-                                        <td>{tenant.company_name}</td>
-                                        <td>{tenant.owner_name}</td>
-                                        <td>{tenant.email}</td>
-                                        <td>{tenant.phone}</td>
-                                        <td>{tenant.plan}</td>
-                                        <td>{tenant.status}</td>
+
+
                                         <td>
-                                            <button
-                                                onClick={() => handleDelete(tenant.id)}
-                                                className="delete-btn"
-                                            >
-                                                Delete
-                                            </button>
+                                            {tenant.id}
                                         </td>
+
+
+                                        <td>
+                                            {tenant.company_name}
+                                        </td>
+
+
+                                        <td>
+                                            {tenant.owner_name}
+                                        </td>
+
+
+                                        <td>
+                                            {tenant.email}
+                                        </td>
+
+
+                                        <td>
+                                            {tenant.phone}
+                                        </td>
+
+
+                                        <td>
+                                            {tenant.plan}
+                                        </td>
+
+
+                                        {/* ================= Status ================= */}
+
+                                        <td>
+
+                                            <span
+                                                className={
+                                                    tenant.status === "Active"
+                                                        ? "status-active"
+                                                        : "status-suspended"
+                                                }
+                                            >
+                                                {tenant.status}
+                                            </span>
+
+                                        </td>
+
+
+                                        {/* ================= Actions ================= */}
 
                                         <td>
 
@@ -245,6 +487,19 @@ function Tenants() {
                                             </button>
 
                                             <button
+                                                className={
+                                                    tenant.status === "Active"
+                                                        ? "suspend-btn"
+                                                        : "activate-btn"
+                                                }
+                                                onClick={() => handleStatusChange(tenant)}
+                                            >
+                                                {tenant.status === "Active"
+                                                    ? "Suspend"
+                                                    : "Activate"}
+                                            </button>
+
+                                            <button
                                                 className="delete-btn"
                                                 onClick={() => handleDelete(tenant.id)}
                                             >
@@ -252,12 +507,36 @@ function Tenants() {
                                             </button>
 
                                         </td>
+
                                     </tr>
+
                                 ))}
+
+
+                                {tenants.length === 0 && (
+
+                                    <tr>
+
+                                        <td
+                                            colSpan="8"
+                                            style={{
+                                                textAlign: "center",
+                                                padding: "30px",
+                                            }}
+                                        >
+
+                                            No tenants found.
+
+                                        </td>
+
+                                    </tr>
+
+                                )}
 
                             </tbody>
 
                         </table>
+
 
                     </div>
 
@@ -266,6 +545,10 @@ function Tenants() {
             </main>
 
         </div>
+
     );
+
 }
+
+
 export default Tenants;

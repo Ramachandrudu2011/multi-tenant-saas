@@ -17,3 +17,11 @@ export const updateTenant = (id, data) => {
 export const deleteTenant = (id) => {
   return axios.delete(`${API}/delete/${id}`);
 };
+
+export const suspendTenant = (id) => {
+    return axios.put(`${API}/suspend/${id}`);
+};
+
+export const activateTenant = (id) => {
+    return axios.put(`${API}/activate/${id}`);
+};

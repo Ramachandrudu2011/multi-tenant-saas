@@ -143,3 +143,76 @@ message:"Tenant Deleted Successfully"
 );
 
 };
+
+// ================= Suspend Tenant =================
+
+exports.suspendTenant = (req, res) => {
+    const { id } = req.params;
+
+    db.query(
+        `UPDATE tenants
+         SET status = 'Suspended'
+         WHERE id = ?`,
+        [id],
+        (err, result) => {
+
+            if (err) {
+                console.log("SUSPEND TENANT ERROR:", err);
+
+                return res.status(500).json({
+                    success: false,
+                    message: "Failed to suspend tenant",
+                });
+            }
+
+            if (result.affectedRows === 0) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Tenant not found",
+                });
+            }
+
+            res.json({
+                success: true,
+                message: "Tenant Suspended Successfully",
+            });
+        }
+    );
+};
+
+
+// ================= Activate Tenant =================
+
+exports.activateTenant = (req, res) => {
+    const { id } = req.params;
+
+    db.query(
+        `UPDATE tenants
+         SET status = 'Active'
+         WHERE id = ?`,
+        [id],
+        (err, result) => {
+
+            if (err) {
+                console.log("ACTIVATE TENANT ERROR:", err);
+
+                return res.status(500).json({
+                    success: false,
+                    message: "Failed to activate tenant",
+                });
+            }
+
+            if (result.affectedRows === 0) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Tenant not found",
+                });
+            }
+
+            res.json({
+                success: true,
+                message: "Tenant Activated Successfully",
+            });
+        }
+    );
+};
